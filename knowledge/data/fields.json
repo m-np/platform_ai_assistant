@@ -1,0 +1,104 @@
+{
+  "tabs": {
+    "tab_1": {
+      "label": "Personal Information",
+      "order": 1,
+      "fields": {
+        "full_name": {
+          "label": "Full Name",
+          "description": "Your legal full name as it appears on government-issued identification. Include first, middle (if applicable), and last name.",
+          "required": true,
+          "type": "text",
+          "policy": "Required for identity verification and official correspondence.",
+          "example": "Jane Marie Doe"
+        },
+        "date_of_birth": {
+          "label": "Date of Birth",
+          "description": "Your date of birth in MM/DD/YYYY format.",
+          "required": true,
+          "type": "date",
+          "policy": "Used to verify age eligibility and confirm identity.",
+          "example": "01/15/1985"
+        },
+        "address": {
+          "label": "Home Address",
+          "description": "Your current primary residential address. Include street number, street name, apartment/unit number if applicable, city, state, and ZIP code.",
+          "required": true,
+          "type": "address",
+          "policy": "Used for correspondence, document delivery, and regional service assignment.",
+          "example": "123 Main St, Apt 4B, Springfield, IL 62701"
+        },
+        "occupation": {
+          "label": "Occupation",
+          "description": "Your current primary job title or profession. If retired enter 'Retired'. If a student enter 'Student'. If currently unemployed enter 'Unemployed'.",
+          "required": false,
+          "type": "text",
+          "policy": "Helps tailor portal features to your professional background. Does not affect eligibility.",
+          "example": "Software Engineer, Nurse, Teacher, Retired"
+        }
+      }
+    },
+    "tab_2": {
+      "label": "Contact Details",
+      "order": 2,
+      "fields": {
+        "email": {
+          "label": "Email Address",
+          "description": "A valid email address you actively monitor. This will be the primary channel for all portal notifications, account updates, and document delivery.",
+          "required": true,
+          "type": "email",
+          "policy": "Required for account verification, password recovery, and official communications.",
+          "example": "jane.doe@example.com"
+        },
+        "phone": {
+          "label": "Phone Number",
+          "description": "Your primary contact phone number. Include country code for international numbers. Format: +1 (555) 555-5555.",
+          "required": false,
+          "type": "phone",
+          "policy": "Used only for two-factor authentication and urgent notifications. Not shared with third parties.",
+          "example": "+1 (555) 123-4567"
+        },
+        "preferred_contact": {
+          "label": "Preferred Contact Method",
+          "description": "How you prefer to be contacted by the portal team. Options: Email, Phone, or Both.",
+          "required": true,
+          "type": "select",
+          "options": ["Email", "Phone", "Both"],
+          "policy": "Used for all non-automated outreach from our team.",
+          "example": "Email"
+        }
+      }
+    },
+    "tab_3": {
+      "label": "Documents & Verification",
+      "order": 3,
+      "fields": {
+        "id_type": {
+          "label": "Government ID Type",
+          "description": "The type of government-issued photo ID you will submit. Accepted types: Passport, Driver's License, State ID, Military ID.",
+          "required": true,
+          "type": "select",
+          "options": ["Passport", "Driver's License", "State ID", "Military ID"],
+          "policy": "Required by federal regulation to verify identity before portal access is granted.",
+          "example": "Passport"
+        },
+        "id_number": {
+          "label": "ID Number",
+          "description": "The unique identifier printed on your selected government ID. For passports this is the passport number (top-right of data page). For driver's licenses it is the DL number on the front.",
+          "required": true,
+          "type": "text",
+          "policy": "Stored encrypted. Used solely for identity verification and never shared with third parties.",
+          "example": "A12345678 (passport), D1234567 (driver's license)"
+        },
+        "id_expiry": {
+          "label": "ID Expiry Date",
+          "description": "The expiration date printed on your government ID in MM/DD/YYYY format. Expired IDs cannot be accepted.",
+          "required": true,
+          "type": "date",
+          "policy": "We require a non-expired ID to comply with identity verification regulations.",
+          "example": "12/31/2028"
+        }
+      }
+    }
+  }
+}
